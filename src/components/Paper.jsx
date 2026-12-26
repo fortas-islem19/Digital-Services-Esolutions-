@@ -6,6 +6,7 @@ import { amountInWords } from '../lib/words.js';
 
 export default function Paper({ t, lang, state, lines, sum }) {
   const d = t.doc;
+  const ht = VAT_RATE > 0 ? ' HT' : '';
   const { client } = state;
   const date = new Date(state.createdAt);
   const until = new Date(date);
@@ -41,7 +42,7 @@ export default function Paper({ t, lang, state, lines, sum }) {
       </div>
 
       <table>
-        <thead><tr><th scope="col">{d.item}</th><th scope="col">{d.unit}</th><th scope="col">{d.qty}</th><th scope="col">{d.time}</th><th scope="col">{d.amount}</th></tr></thead>
+        <thead><tr><th scope="col">{d.item}</th><th scope="col">{d.unit}{ht}</th><th scope="col">{d.qty}</th><th scope="col">{d.time}</th><th scope="col">{d.amount}{ht}</th></tr></thead>
         {!groups.length && <tbody><tr><td colSpan="5" className="ghost">{d.empty}</td></tr></tbody>}
         {groups.map(({ s, rows }) => (
           <tbody key={s.id}>
@@ -49,12 +50,13 @@ export default function Paper({ t, lang, state, lines, sum }) {
             {rows.map((l) => (
               <tr key={l.key}>
                 <td>
-                  {l.name[lang]}
-                  {l.kind === 'formula' && <small>{l.item.points[lang].map((p, i) => <span key={p}>{i > 0 && ' · '}<bdi>{p}</bdi></span>)}</small>}
+                  {l.per === 'term' ? `${s.name[lang]}${lang === 'ar' ? '،' : ','} ${l.name[lang]}` : l.name[lang]}
+                  {l.per === 'term' && s.termNote && <small>{s.termNote[lang]}</small>}
+                  {l.item.points && <small>{l.item.points[lang].map((p, i) => <span key={p}>{i > 0 && ' · '}<bdi>{p}</bdi></span>)}</small>}
                   {l.item.from && <small>{d.fromNote}</small>}
-                  <small className="narrow"><bdi>{money(l.unit, lang)}</bdi>{l.qty > 1 && <> × {num(l.qty)}</>}{l.months && <> × {monthsLabel(l.months, lang)}</>}</small>
+                  <small className="narrow"><bdi>{money(l.unit, lang)}</bdi>{l.qty > 1 && <> × {num(l.qty)}</>}{l.per === 'month' && <> × {monthsLabel(l.months, lang)}</>}{l.per === 'term' && <> · {d.flat}</>}</small>
                 </td>
-                <td><bdi>{money(l.unit, lang)}</bdi></td>
+                <td><bdi>{money(l.unit, lang)}</bdi>{l.per === 'term' && <small>{d.flat}</small>}</td>
                 <td>{num(l.qty)}</td>
                 <td>{l.months ? monthsLabel(l.months, lang) : '–'}</td>
                 <td><bdi>{money(l.amount, lang)}</bdi></td>

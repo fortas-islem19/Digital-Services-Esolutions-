@@ -1,7 +1,8 @@
 /**
- * Catalogue et tarifs, en dinars algériens hors taxes.
+ * Catalogue et tarifs, en dinars algériens. Prix nets, sauf si VAT_RATE est défini dans config.js.
  *
- * per     : 'month' (mensuel, multiplié par la durée) ou 'once' (ponctuel)
+ * per     : 'month' (mensuel, multiplié par la durée), 'once' (ponctuel)
+ *           ou 'term' (forfait : prix total pour « term » mois, jamais multiplié)
  * type    : 'toggle' (oui/non), 'qty' (compteur) ou 'range' (curseur)
  * needs   : l'option n'est proposée qu'avec l'une de ces formules
  * from    : prix de départ, à confirmer après cahier des charges
@@ -11,34 +12,15 @@ export const SERVICES = [
     id: 'ads',
     name: { fr: 'Media buying', ar: 'الميديا باينغ' },
     desc: {
-      fr: 'Vos campagnes Meta, TikTok et Google, créées, suivies et ajustées chaque semaine.',
-      ar: 'حملاتك على Meta وTikTok وGoogle: إنشاء ومتابعة وتحسين كل أسبوع.',
+      fr: 'Vos campagnes Meta, TikTok et Google : création, suivi et optimisation. Plus la durée est longue, moins le mois coûte.',
+      ar: 'حملاتك على Meta وTikTok وGoogle: إنشاء ومتابعة وتحسين. كلما طالت المدة انخفض سعر الشهر.',
     },
+    termNote: { fr: 'Campagnes Meta, TikTok et Google', ar: 'حملات على Meta وTikTok وGoogle' },
     formulas: [
-      {
-        id: 'start', price: 35000, per: 'month',
-        name: { fr: 'Meta Ads', ar: 'Meta Ads' },
-        points: {
-          fr: ['Facebook et Instagram', "Jusqu'à 3 campagnes actives", 'Rapport mensuel'],
-          ar: ['فيسبوك وإنستغرام', 'حتى 3 حملات نشطة', 'تقرير شهري'],
-        },
-      },
-      {
-        id: 'growth', price: 60000, per: 'month',
-        name: { fr: 'Meta + TikTok', ar: 'Meta + TikTok' },
-        points: {
-          fr: ['Deux plateformes', "Jusqu'à 8 campagnes actives", 'Tests créatifs', 'Rapport toutes les 2 semaines'],
-          ar: ['منصتان', 'حتى 8 حملات نشطة', 'اختبار الإعلانات', 'تقرير كل أسبوعين'],
-        },
-      },
-      {
-        id: 'scale', price: 95000, per: 'month',
-        name: { fr: 'Multi-plateformes', ar: 'كل المنصات' },
-        points: {
-          fr: ['Meta, TikTok et Google', 'Campagnes sans limite', 'Reciblage et audiences similaires', 'Rapport hebdomadaire'],
-          ar: ['Meta وTikTok وGoogle', 'حملات بلا حد', 'إعادة استهداف وجماهير مشابهة', 'تقرير أسبوعي'],
-        },
-      },
+      { id: 'm1', price: 29000, per: 'term', term: 1, name: { fr: '1 mois', ar: 'شهر واحد' } },
+      { id: 'm3', price: 65000, per: 'term', term: 3, name: { fr: '3 mois', ar: '3 أشهر' } },
+      { id: 'm6', price: 120000, per: 'term', term: 6, name: { fr: '6 mois', ar: '6 أشهر' } },
+      { id: 'm12', price: 200000, per: 'term', term: 12, name: { fr: '12 mois', ar: '12 شهرًا' } },
     ],
     options: [
       { id: 'audit', type: 'toggle', price: 15000, per: 'once', name: { fr: 'Audit du compte publicitaire', ar: 'تدقيق الحساب الإعلاني' } },
@@ -56,37 +38,37 @@ export const SERVICES = [
     },
     formulas: [
       {
-        id: 'six', price: 45000, per: 'month',
-        name: { fr: '6 vidéos par mois', ar: '6 فيديوهات شهريًا' },
+        id: 'six', price: 79000, per: 'month',
+        name: { fr: 'Pack 6 vidéos par mois', ar: 'باقة 6 فيديوهات شهريًا' },
         points: {
-          fr: ['6 Reels ou TikTok', '6 visuels', '1 séance de tournage'],
-          ar: ['6 فيديوهات Reels أو TikTok', '6 تصاميم', 'حصة تصوير واحدة'],
+          fr: ['6 vidéos', '6 visuels', '2 séances de tournage'],
+          ar: ['6 فيديوهات', '6 تصاميم', 'حصتا تصوير'],
         },
       },
       {
-        id: 'twelve', price: 80000, per: 'month',
-        name: { fr: '12 vidéos par mois', ar: '12 فيديو شهريًا' },
+        id: 'twelve', price: 149000, per: 'month',
+        name: { fr: 'Pack 12 vidéos par mois', ar: 'باقة 12 فيديو شهريًا' },
         points: {
-          fr: ['12 Reels ou TikTok', '10 visuels', '2 séances de tournage', 'Scripts et calendrier éditorial'],
-          ar: ['12 فيديو Reels أو TikTok', '10 تصاميم', 'حصتا تصوير', 'سيناريوهات ورزنامة نشر'],
+          fr: ['12 vidéos', '10 visuels', '3 séances de shooting'],
+          ar: ['12 فيديو', '10 تصاميم', '3 حصص تصوير'],
         },
       },
       {
-        id: 'twenty', price: 130000, per: 'month',
-        name: { fr: '20 vidéos par mois', ar: '20 فيديو شهريًا' },
+        id: 'twenty', price: 255000, per: 'month',
+        name: { fr: 'Pack 20 vidéos par mois', ar: 'باقة 20 فيديو شهريًا' },
         points: {
-          fr: ['20 Reels ou TikTok', '15 visuels', '4 séances de tournage', 'Scripts, calendrier et publication'],
-          ar: ['20 فيديو Reels أو TikTok', '15 تصميمًا', '4 حصص تصوير', 'سيناريوهات ورزنامة ونشر'],
+          fr: ['20 vidéos', '15 visuels', '5 séances de shooting'],
+          ar: ['20 فيديو', '15 تصميمًا', '5 حصص تصوير'],
         },
       },
     ],
     options: [
-      { id: 'reel', type: 'qty', max: 30, price: 9000, per: 'once', name: { fr: 'Reel à l’unité', ar: 'فيديو Reel بالوحدة' } },
-      { id: 'ugc', type: 'qty', max: 20, price: 12000, per: 'once', name: { fr: 'Vidéo UGC avec créateur', ar: 'فيديو UGC مع صانع محتوى' } },
-      { id: 'photo', type: 'qty', max: 10, price: 30000, per: 'once', name: { fr: 'Shooting photo, demi-journée', ar: 'جلسة تصوير فوتوغرافي، نصف يوم' } },
-      { id: 'spot', type: 'qty', max: 5, price: 80000, per: 'once', name: { fr: 'Spot publicitaire, 30 à 60 s', ar: 'ومضة إشهارية، من 30 إلى 60 ثانية' } },
-      { id: 'corporate', type: 'qty', max: 3, price: 150000, per: 'once', name: { fr: 'Film institutionnel, 2 à 3 min', ar: 'فيلم مؤسساتي، من 2 إلى 3 دقائق' } },
-      { id: 'drone', type: 'toggle', price: 25000, per: 'once', name: { fr: 'Prises de vue par drone', ar: 'تصوير بالدرون' }, hint: { fr: 'Sous réserve d’autorisation', ar: 'بشرط الحصول على الترخيص' } },
+      { id: 'ugc', type: 'qty', max: 20, price: 19500, per: 'once', name: { fr: 'Vidéo UGC avec créateur', ar: 'فيديو UGC مع صانع محتوى' } },
+      { id: 'reel', type: 'qty', max: 30, price: 12000, per: 'once', name: { fr: 'Vidéo Reel sans mannequin, filmée au téléphone', ar: 'فيديو Reel بدون موديل، تصوير بالهاتف' } },
+      { id: 'photo', type: 'qty', max: 10, price: 30000, per: 'once', name: { fr: 'Shooting photo produit en studio', ar: 'تصوير المنتجات في الاستوديو' } },
+      { id: 'spot', type: 'qty', max: 5, price: 89000, per: 'once', from: true, name: { fr: 'Spot publicitaire', ar: 'ومضة إشهارية' } },
+      { id: 'corporate', type: 'qty', max: 3, price: 180000, per: 'once', from: true, name: { fr: 'Film corporate', ar: 'فيلم مؤسساتي' } },
+      { id: 'drone', type: 'toggle', price: 38000, per: 'once', name: { fr: 'Prises de vue par drone', ar: 'تصوير بالدرون' }, hint: { fr: 'Sous réserve d’autorisation', ar: 'بشرط الحصول على الترخيص' } },
       { id: 'voice', type: 'qty', max: 20, price: 8000, per: 'once', name: { fr: 'Voix off, darija ou français', ar: 'تعليق صوتي، بالدارجة أو الفرنسية' } },
     ],
   },

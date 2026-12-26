@@ -8,15 +8,24 @@ const service = (id) => SERVICES.find((s) => s.id === id);
 
 test('mensuel × durée, ponctuel une seule fois, TVA sur le total', () => {
   const picks = {
-    ads: { formula: 'growth', options: { audit: 1 }, budget: 100000 },
+    ads: { formula: null, options: { audit: 1 }, budget: 100000 },
+    media: { formula: 'six', options: {}, budget: 0 },
     closing: { formula: null, options: { confirm: 200 }, budget: 0 },
   };
   const t = totals(buildLines(SERVICES, picks, 3), 0.19);
   assert.equal(t.once, 15000);
-  assert.equal(t.monthly, 60000 + 200 * 150);
-  assert.equal(t.ht, 15000 + 90000 * 3); // le budget pub n'entre pas dans le total
-  assert.equal(t.vat, 54150);
-  assert.equal(t.ttc, 339150);
+  assert.equal(t.monthly, 79000 + 200 * 150);
+  assert.equal(t.ht, 15000 + 109000 * 3); // le budget pub n'entre pas dans le total
+  assert.equal(t.vat, 64980);
+  assert.equal(t.ttc, 406980);
+});
+
+test('forfait media buying : prix total, indépendant de la durée des services mensuels', () => {
+  for (const [id, price, term] of [['m1', 29000, 1], ['m3', 65000, 3], ['m6', 120000, 6], ['m12', 200000, 12]]) {
+    const lines = buildLines(SERVICES, { ads: { formula: id, options: {}, budget: 0 } }, 12);
+    assert.equal(lines[0].months, term);
+    assert.deepEqual([totals(lines, 0.19).term, totals(lines, 0.19).ht, totals(lines, 0.19).monthly], [price, price, 0]);
+  }
 });
 
 test("une option incompatible disparaît avec la formule", () => {
@@ -38,9 +47,10 @@ test('catalogue : identifiants uniques, prix entiers, textes dans les deux langu
     for (const i of items) {
       assert.ok(Number.isInteger(i.price) && i.price > 0, i.id);
       assert.ok(i.name.fr && i.name.ar, i.id);
-      assert.ok(['month', 'once'].includes(i.per), i.id);
+      assert.ok(['month', 'once', 'term'].includes(i.per), i.id);
+      if (i.per === 'term') assert.ok(i.term > 0, i.id);
     }
-    for (const f of s.formulas) assert.equal(f.points.fr.length, f.points.ar.length, f.id);
+    for (const f of s.formulas) if (f.per !== 'term') assert.equal(f.points.fr.length, f.points.ar.length, f.id);
   }
 });
 

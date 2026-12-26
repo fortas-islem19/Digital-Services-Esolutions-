@@ -15,9 +15,9 @@ export const COMPANY = {
   ai: '', // article d'imposition
 };
 
-// TVA algérienne au taux normal. Mettre 0 si l'activité n'est pas assujettie :
-// la ligne TVA disparaît et les totaux deviennent nets.
-export const VAT_RATE = 0.19;
+// Les prix du catalogue sont nets, sans TVA. Pour en ajouter une, mettre son taux (0.19 pour 19 %) :
+// la ligne TVA et les mentions HT / TTC apparaissent alors partout.
+export const VAT_RATE = 0;
 
 export const VALIDITY_DAYS = 30;
 export const DEPOSIT_PERCENT = 50;
