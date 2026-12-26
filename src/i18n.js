@@ -58,7 +58,7 @@ export const T = {
     copyFailed: 'La copie a été refusée par le navigateur',
     doc: {
       title: 'Devis', ref: 'Référence', date: 'Date', valid: "Valable jusqu'au", client: 'Client', placeholder: 'Nom de votre entreprise',
-      item: 'Désignation', unit: 'Prix unitaire HT', qty: 'Qté', time: 'Durée', amount: 'Montant HT',
+      item: 'Désignation', unit: 'Prix unitaire', qty: 'Qté', time: 'Durée', amount: 'Montant',
       empty: 'Aucune prestation choisie pour le moment.',
       words: 'Arrêté le présent devis à la somme de',
       budget: 'Budget publicitaire prévu, hors devis',
@@ -140,7 +140,7 @@ export const T = {
     copyFailed: 'رفض المتصفح عملية النسخ',
     doc: {
       title: 'عرض أسعار (Devis)', ref: 'المرجع', date: 'التاريخ', valid: 'صالح إلى غاية', client: 'الزبون', placeholder: 'اسم شركتك',
-      item: 'التعيين', unit: 'سعر الوحدة HT', qty: 'الكمية', time: 'المدة', amount: 'المبلغ HT',
+      item: 'التعيين', unit: 'سعر الوحدة', qty: 'الكمية', time: 'المدة', amount: 'المبلغ',
       empty: 'لم تُختر أي خدمة بعد.',
       words: 'حُدّد مبلغ هذا العرض بـ',
       budget: 'الميزانية الإعلانية المتوقعة، خارج العرض',

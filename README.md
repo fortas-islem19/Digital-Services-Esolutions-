@@ -16,7 +16,7 @@ npm run dev
 | Fichier | Contenu |
 | --- | --- |
 | `src/config.js` | Coordonnées, WhatsApp, e-mail, RC, NIF, NIS, AI, taux de TVA, validité, acompte |
-| `src/data/services.js` | Services, formules, options et prix HT |
+| `src/data/services.js` | Services, formules, options et prix (nets, sans TVA) |
 | `src/i18n.js` | Textes de l'interface et conditions du devis |
 
 Tarifs fournis par Esolutions : forfaits media buying, packs et prestations audiovisuelles.

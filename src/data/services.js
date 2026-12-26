@@ -1,5 +1,5 @@
 /**
- * Catalogue et tarifs, en dinars algériens hors taxes.
+ * Catalogue et tarifs, en dinars algériens. Prix nets, sauf si VAT_RATE est défini dans config.js.
  *
  * per     : 'month' (mensuel, multiplié par la durée), 'once' (ponctuel)
  *           ou 'term' (forfait : prix total pour « term » mois, jamais multiplié)
@@ -12,9 +12,10 @@ export const SERVICES = [
     id: 'ads',
     name: { fr: 'Media buying', ar: 'الميديا باينغ' },
     desc: {
-      fr: 'Création, suivi et optimisation de vos campagnes publicitaires. Plus la durée est longue, moins le mois coûte.',
-      ar: 'إنشاء حملاتك الإعلانية ومتابعتها وتحسينها. كلما طالت المدة انخفض سعر الشهر.',
+      fr: 'Vos campagnes Meta, TikTok et Google : création, suivi et optimisation. Plus la durée est longue, moins le mois coûte.',
+      ar: 'حملاتك على Meta وTikTok وGoogle: إنشاء ومتابعة وتحسين. كلما طالت المدة انخفض سعر الشهر.',
     },
+    termNote: { fr: 'Campagnes Meta, TikTok et Google', ar: 'حملات على Meta وTikTok وGoogle' },
     formulas: [
       { id: 'm1', price: 29000, per: 'term', term: 1, name: { fr: '1 mois', ar: 'شهر واحد' } },
       { id: 'm3', price: 65000, per: 'term', term: 3, name: { fr: '3 mois', ar: '3 أشهر' } },
