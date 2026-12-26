@@ -4,6 +4,8 @@ import { DURATIONS, VAT_RATE } from '../config.js';
 import { SERVICES } from '../data/services.js';
 import { money, monthsLabel, num } from '../lib/format.js';
 
+const serviceName = (l, lang) => SERVICES.find((s) => s.id === l.serviceId).name[lang];
+
 export function Durations({ months, lang, t, dispatch }) {
   return (
     <fieldset className="durations">
@@ -37,10 +39,10 @@ export default function Summary({ t, lang, lines, sum, months, dispatch }) {
               transition={{ type: 'spring', stiffness: 260, damping: 28 }}>
               <div>
                 <span>
-                  {l.name[lang]}{l.qty > 1 && <> × {num(l.qty)}</>}
-                  <small>{SERVICES.find((s) => s.id === l.serviceId).name[lang]}</small>
+                  {l.per === 'term' ? serviceName(l, lang) : l.name[lang]}{l.qty > 1 && <> × {num(l.qty)}</>}
+                  <small>{l.per === 'term' ? l.name[lang] : serviceName(l, lang)}</small>
                 </span>
-                <span className="amount"><bdi>{money(l.unit * l.qty, lang)}</bdi>{l.per === 'month' && <small>{t.perMonth}</small>}</span>
+                <span className="amount"><bdi>{money(l.unit * l.qty, lang)}</bdi>{l.per === 'month' && <small>{t.perMonth}</small>}{l.item.from && <small>{t.startingAt}</small>}</span>
               </div>
             </motion.div>
           ))}
@@ -49,6 +51,7 @@ export default function Summary({ t, lang, lines, sum, months, dispatch }) {
       {sum.monthly > 0 && <Durations months={months} lang={lang} t={t} dispatch={dispatch} />}
       <dl>
         {sum.once > 0 && <div><dt>{t.onceTotal}</dt><dd><bdi>{money(sum.once, lang)}</bdi></dd></div>}
+        {sum.term > 0 && <div><dt>{t.termTotal}</dt><dd><bdi>{money(sum.term, lang)}</bdi></dd></div>}
         {sum.monthly > 0 && <div><dt>{t.monthlyTotal}{lang === 'ar' ? '،' : ','} {monthsLabel(months, lang)}</dt><dd><bdi>{money(sum.monthly * months, lang)}</bdi></dd></div>}
         {VAT_RATE > 0 && <div><dt>{t.vat} {VAT_RATE * 100} %</dt><dd><bdi>{money(sum.vat, lang)}</bdi></dd></div>}
       </dl>

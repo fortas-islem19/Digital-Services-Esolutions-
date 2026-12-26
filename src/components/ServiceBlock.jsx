@@ -13,7 +13,13 @@ const Check = ({ on }) => (
   </span>
 );
 
-function Formula({ f, on, t, lang, onPick }) {
+/** Forfaits : équivalent mensuel et économie par rapport au prix d'un mois. */
+function termPoints(f, monthPrice, t, lang) {
+  if (f.term === 1) return [];
+  return [t.perMonthEq(money(f.price / f.term, lang)), t.saving(money(monthPrice * f.term - f.price, lang))];
+}
+
+function Formula({ f, points, on, t, lang, onPick }) {
   return (
     <motion.button type="button" className={`formula ${on ? 'on' : ''}`} aria-pressed={on} onClick={onPick}
       whileHover={{ y: -4 }} whileTap={{ scale: 0.98 }} transition={{ type: 'spring', stiffness: 400, damping: 24 }}>
@@ -21,9 +27,9 @@ function Formula({ f, on, t, lang, onPick }) {
       <span className="price">
         {f.from && <small>{t.startingAt} </small>}
         <b><bdi>{money(f.price, lang)}</bdi></b>
-        <small>{f.per === 'month' ? t.perMonth : t.once}</small>
+        <small>{f.per === 'term' ? t.termPrice(f.term) : f.per === 'month' ? t.perMonth : t.once}</small>
       </span>
-      <span className="points">{f.points[lang].map((p) => <span key={p}>{p}</span>)}</span>
+      {points.length > 0 && <span className="points">{points.map((p) => <span key={p}>{p}</span>)}</span>}
     </motion.button>
   );
 }
@@ -39,7 +45,7 @@ function Option({ service, o, qty, enabled, t, lang, onSet }) {
     <span className="option-text">
       <span>{o.name[lang]}</span>
       <small>
-        {o.type === 'toggle' ? '+ ' : ''}<bdi>{money(o.price, lang)}</bdi>{suffix}
+        {o.from ? `${t.startingAt} ` : o.type === 'toggle' ? '+ ' : ''}<bdi>{money(o.price, lang)}</bdi>{suffix}
         {o.type === 'range' ? ` × ${num(qty)} ${o.unit[lang]}` : ''}
         {o.hint && (!enabled || !o.needs) ? <> · {o.hint[lang]}</> : null}
       </small>
@@ -94,7 +100,7 @@ export default function ServiceBlock({ service: s, pick, t, lang, dispatch }) {
       </div>
       <div className={`formulas ${s.formulas.length === 4 ? 'four' : ''}`}>
         {s.formulas.map((f) => (
-          <Formula key={f.id} f={f} on={pick.formula === f.id} t={t} lang={lang}
+          <Formula key={f.id} f={f} points={f.per === 'term' ? termPoints(f, s.formulas[0].price, t, lang) : f.points[lang]} on={pick.formula === f.id} t={t} lang={lang}
             onPick={(e) => {
               if (pick.formula !== f.id) launchFrom(e.currentTarget.querySelector('.check'));
               dispatch({ type: 'formula', service: s.id, id: f.id });

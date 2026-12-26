@@ -35,7 +35,7 @@ export function buildLines(services, picks, months) {
         unit: item.price,
         qty,
         per: item.per,
-        months: item.per === 'month' ? months : null,
+        months: item.per === 'month' ? months : item.term || null,
         amount: item.price * qty * duration,
       });
     };
@@ -51,15 +51,17 @@ export function buildLines(services, picks, months) {
 
 export function totals(lines, vatRate) {
   let once = 0;
+  let term = 0; // forfaits à durée fixe
   let monthly = 0; // pour un mois
   let ht = 0;
   for (const l of lines) {
     ht += l.amount;
     if (l.per === 'month') monthly += l.unit * l.qty;
+    else if (l.per === 'term') term += l.amount;
     else once += l.amount;
   }
   const vat = Math.round(ht * vatRate);
-  return { once, monthly, ht, vat, ttc: ht + vat };
+  return { once, term, monthly, ht, vat, ttc: ht + vat };
 }
 
 const pad = (n, size = 2) => String(n).padStart(size, '0');

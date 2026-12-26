@@ -29,7 +29,7 @@ export default function Hero({ t, lang, picks }) {
             <motion.li key={s.id} {...rise(3 + i)}>
               <a href={`#${s.id}`} className={active ? 'on' : ''} onPointerEnter={(e) => e.pointerType === 'mouse' && ripple(e.clientX, e.clientY, 0.35)}>
                 <strong>{s.name[lang]}</strong>
-                <span>{active ? t.chosen : <>{t.from} <bdi>{money(low.price, lang)}</bdi> {low.per === 'month' ? t.perMonth : ''}</>}</span>
+                <span>{active ? t.chosen : <>{t.from} <bdi>{money(low.price, lang)}</bdi> {low.per === 'month' || low.term === 1 ? t.perMonth : ''}</>}</span>
               </a>
             </motion.li>
           );

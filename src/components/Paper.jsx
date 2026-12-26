@@ -49,12 +49,12 @@ export default function Paper({ t, lang, state, lines, sum }) {
             {rows.map((l) => (
               <tr key={l.key}>
                 <td>
-                  {l.name[lang]}
-                  {l.kind === 'formula' && <small>{l.item.points[lang].map((p, i) => <span key={p}>{i > 0 && ' · '}<bdi>{p}</bdi></span>)}</small>}
+                  {l.per === 'term' ? `${s.name[lang]}${lang === 'ar' ? '،' : ','} ${l.name[lang]}` : l.name[lang]}
+                  {l.item.points && <small>{l.item.points[lang].map((p, i) => <span key={p}>{i > 0 && ' · '}<bdi>{p}</bdi></span>)}</small>}
                   {l.item.from && <small>{d.fromNote}</small>}
-                  <small className="narrow"><bdi>{money(l.unit, lang)}</bdi>{l.qty > 1 && <> × {num(l.qty)}</>}{l.months && <> × {monthsLabel(l.months, lang)}</>}</small>
+                  <small className="narrow"><bdi>{money(l.unit, lang)}</bdi>{l.qty > 1 && <> × {num(l.qty)}</>}{l.per === 'month' && <> × {monthsLabel(l.months, lang)}</>}{l.per === 'term' && <> · {d.flat}</>}</small>
                 </td>
-                <td><bdi>{money(l.unit, lang)}</bdi></td>
+                <td><bdi>{money(l.unit, lang)}</bdi>{l.per === 'term' && <small>{d.flat}</small>}</td>
                 <td>{num(l.qty)}</td>
                 <td>{l.months ? monthsLabel(l.months, lang) : '–'}</td>
                 <td><bdi>{money(l.amount, lang)}</bdi></td>

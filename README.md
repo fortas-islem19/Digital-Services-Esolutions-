@@ -19,7 +19,8 @@ npm run dev
 | `src/data/services.js` | Services, formules, options et prix HT |
 | `src/i18n.js` | Textes de l'interface et conditions du devis |
 
-Les prix fournis sont des estimations de départ, à remplacer par vos tarifs.
+Tarifs fournis par Esolutions : forfaits media buying, packs et prestations audiovisuelles.
+Restent des estimations à remplacer : options media buying, closing et vente, sites web.
 
 - Sans numéro dans `whatsapp`, le bouton WhatsApp laisse le client choisir le destinataire.
 - Le bouton e-mail apparaît quand `email` est rempli.
