@@ -81,7 +81,7 @@ export const SERVICES = [
     },
     formulas: [
       {
-        id: 'half', price: 60000, per: 'month',
+        id: 'half', price: 30000, per: 'month', from: true,
         name: { fr: 'Closer à mi-temps', ar: 'مُغلِق صفقات بنصف دوام' },
         points: {
           fr: ['4 h par jour, 5 jours sur 7', 'Appels et WhatsApp', 'Fixe + commission à convenir'],

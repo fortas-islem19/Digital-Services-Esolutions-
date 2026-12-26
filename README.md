@@ -20,7 +20,8 @@ npm run dev
 | `src/i18n.js` | Textes de l'interface et conditions du devis |
 
 Tarifs fournis par Esolutions : forfaits media buying, packs et prestations audiovisuelles.
-Restent des estimations à remplacer : options media buying, closing et vente, sites web.
+Closing et vente : à partir de 30 000 DA par mois (formule mi-temps).
+Restent des estimations à remplacer : options media buying, autres formules et options closing, sites web.
 
 - Sans numéro dans `whatsapp`, le bouton WhatsApp laisse le client choisir le destinataire.
 - Le bouton e-mail apparaît quand `email` est rempli.
